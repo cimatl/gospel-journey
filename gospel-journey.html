@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공간 복음서 여정: 갈릴리에서 땅 끝까지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gospel-journey-styles.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+    <!-- Header -->
+    <header>
+        <h1>공간 복음서 여정</h1>
+        <div class="subtitle">갈릴리에서 땅 끝까지: 이동하며 형성되는 새로운 정체성</div>
+        <div class="meta-info">
+            마가복음 · 마태복음 · 누가-행전 · 요한복음<br>
+            High-Tech + High-Touch MetaUniversity<br>
+            90분 Interactive 학습 여정
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-phase="intro" onclick="showPhase('intro')">
+            도입<br><small>0-5분</small>
+        </button>
+        <button class="nav-tab" data-phase="locate" onclick="showPhase('locate')">
+            LOCATE<br><small>5-20분</small>
+        </button>
+        <button class="nav-tab" data-phase="interrogate" onclick="showPhase('interrogate')">
+            INTERROGATE<br><small>20-50분</small>
+        </button>
+        <button class="nav-tab" data-phase="map" onclick="showPhase('map')">
+            MAP<br><small>50-75분</small>
+        </button>
+        <button class="nav-tab" data-phase="form" onclick="showPhase('form')">
+            FORM<br><small>75-90분</small>
+        </button>
+    </div>
+
+    <!-- Introduction Section -->
+    <section id="intro" class="content-section active">
+        <div class="container">
+            <h2 class="section-title">당신은 지금 어디에 있습니까?</h2>
+            <p class="section-intro">
+                누가-행전은 단순히 예수님과 초대교회의 역사 기록이 아닙니다.<br>
+                그것은 <strong>"구원의 지리학"(Geography of Salvation)</strong>입니다.<br>
+                오늘 우리는 4개의 복음서가 어떻게 같은 여정을 다르게 묘사하는지 탐험할 것입니다.
+            </p>
+
+            <div class="reflection-box slide-in-left">
+                <div class="reflection-prompt">🤔 잠시 멈추고 성찰하기</div>
+                <p>영적으로, 관계적으로, 여러분은 <strong>어디에</strong> 계십니까?</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>여러분은 <strong>애굽</strong>에 있습니까, 아니면 <strong>가나안</strong>에 있습니까?</li>
+                    <li>여러분은 <strong>노예</strong> 상태입니까, 아니면 <strong>자유인</strong>입니까?</li>
+                    <li>여러분은 <strong>갈릴리</strong>(변방)에 있습니까, 아니면 <strong>예루살렘</strong>(중심)을 향해 가고 있습니까?</li>
+                </ul>
+            </div>
+
+            <div class="scholar-quote slide-in-right">
+                "누가복음은 <strong>여정의 이야기</strong>입니다. 예수님의 사역은 <strong>예루살렘을 향한 여정</strong>(9:51-19:27)으로 구조화되어 있고, 사도행전은 이것을 <strong>예루살렘에서 로마로의 여정</strong>으로 이어갑니다. 이것은 단순히 지리적인 것이 아니라 <strong>신학적</strong>입니다—그것은 <strong>구원 역사의 여정</strong>입니다."
+                <div class="scholar-name">— Joseph Fitzmyer, <em>The Gospel According to Luke</em></div>
+            </div>
+
+            <div style="text-align: center; margin: 50px 0;">
+                <h3 style="font-size: 2em; margin-bottom: 20px;">핵심 패턴</h3>
+                <div class="pattern-box">
+                    출애굽 (애굽 → 가나안)<br>
+                    =<br>
+                    누가복음 (갈릴리 → 예루살렘)<br>
+                    =<br>
+                    사도행전 (예루살렘 → 땅 끝)
+                </div>
+            </div>
+
+            <div class="collapsible">
+                <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                    <span>📖 4개 복음서 개관</span>
+                    <span class="collapsible-icon">▼</span>
+                </div>
+                <div class="collapsible-content">
+                    <div class="gospel-comparison">
+                        <div class="gospel-card mark">
+                            <div class="gospel-name">마가복음</div>
+                            <div class="gospel-theme">긴급한 행동의 복음</div>
+                            <p><strong>키워드:</strong> 즉시(εὐθύς), 고난받는 종</p>
+                            <p><strong>운동:</strong> 갈릴리 → 예루살렘 (빠른 템포)</p>
+                        </div>
+                        <div class="gospel-card matthew">
+                            <div class="gospel-name">마태복음</div>
+                            <div class="gospel-theme">성취의 복음</div>
+                            <p><strong>키워드:</strong> 이루어지다(πληρόω), 왕</p>
+                            <p><strong>운동:</strong> 구약 → 신약 (5대 담론)</p>
+                        </div>
+                        <div class="gospel-card luke">
+                            <div class="gospel-name">누가-행전</div>
+                            <div class="gospel-theme">보편적 구원의 복음</div>
+                            <p><strong>키워드:</strong> 오늘(σήμερον), 모든 육체</p>
+                            <p><strong>운동:</strong> 갈릴리 → 예루살렘 → 땅 끝</p>
+                        </div>
+                        <div class="gospel-card john">
+                            <div class="gospel-name">요한복음</div>
+                            <div class="gospel-theme">영광과 믿음의 복음</div>
+                            <p><strong>키워드:</strong> 표적(σημεῖα), 믿음(πιστεύω)</p>
+                            <p><strong>운동:</strong> 어둠 → 빛, 죽음 → 생명</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="showPhase('locate')">여정 시작하기 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATE Section -->
+    <section id="locate" class="content-section">
+        <div class="container">
+            <h2 class="section-title">PHASE 1: LOCATE</h2>
+            <p class="section-intro">
+                당신은 어디에 있는가? 예수님과 제자들은 어디에서 시작했는가?<br>
+                4개의 복음서가 어떻게 <strong>갈릴리(변방)</strong>에서 시작하는지 탐험해봅시다.
+            </p>
+
+            <div class="interactive-map">
+                <h3 class="map-title">나의 현재 위치를 선택하세요</h3>
+                
+                <div class="map-location" data-location="galilee" onclick="selectLocation(this)">
+                    <div class="location-name">🌊 갈릴리 (변방)</div>
+                    <div class="location-desc">
+                        "나는 지금 변방에 있습니다. 소외감을 느끼고, '충분하지 않다'고 느낍니다. 하지만 예수님은 바로 여기서 제자들을 부르셨습니다."
+                    </div>
+                </div>
+
+                <div class="map-location" data-location="journey" onclick="selectLocation(this)">
+                    <div class="location-name">🚶 여정 중 (사마리아)</div>
+                    <div class="location-desc">
+                        "나는 예수님과 함께 걸어가는 중입니다. 매일 배우고, 도전받고, 형성되고 있습니다. 때로는 경계를 넘어야 합니다."
+                    </div>
+                </div>
+
+                <div class="map-location" data-location="jerusalem" onclick="selectLocation(this)">
+                    <div class="location-name">⛪ 예루살렘 (중심/갈등)</div>
+                    <div class="location-desc">
+                        "나는 지금 갈등의 한가운데 있습니다. 거부를 경험하거나, 중요한 결단을 앞두고 있습니다. 십자가가 보입니다."
+                    </div>
+                </div>
+
+                <div class="map-location" data-location="ends-earth" onclick="selectLocation(this)">
+                    <div class="location-name">🌍 땅 끝 (파송)</div>
+                    <div class="location-desc">
+                        "나는 파송받았습니다. 성령의 능력으로 나의 '땅 끝'—나의 캠퍼스, 도시, 세계—로 나아가고 있습니다."
+                    </div>
+                </div>
+            </div>
+
+            <div class="journey-planner">
+                <h3 class="planner-title">4개 복음서의 갈릴리 시작</h3>
+
+                <div class="timeline">
+                    <div class="timeline-item slide-in-left">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4 class="gospel-title mark-color">마가복음: 즉시 행동</h4>
+                            <div class="verse-box mark">
+                                <div class="verse-reference">마가복음 1:16-18</div>
+                                <div class="verse-text">
+                                    "갈릴리 해변을 지나가시다가 시몬과 그 형제 안드레가 바다에 그물 던지는 것을 보시니 그들은 어부라 예수께서 이르시되 나를 따라오라 내가 너희로 사람을 낚는 어부가 되게 하리라 하시니 <strong>곧 그물을 버려 두고 따르니라</strong>"
+                                </div>
+                            </div>
+                            <div class="scholar-quote">
+                                "마가는 '즉시'(εὐθύς)를 42번 사용합니다. 제자들은 <strong>즉시</strong> 따릅니다. 마가의 갈릴리는 <strong>긴급한 행동의 공간</strong>입니다."
+                                <div class="scholar-name">— Robert Tannehill</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item slide-in-right">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4 class="gospel-title matthew-color">마태복음: 산 위의 가르침</h4>
+                            <div class="verse-box matthew">
+                                <div class="verse-reference">마태복음 5:1-3</div>
+                                <div class="verse-text">
+                                    "예수께서 무리를 보시고 <strong>산에 올라가</strong> 앉으시니 제자들이 나아온지라 입을 열어 가르쳐 이르시되 <strong>심령이 가난한 자는 복이 있나니 천국이 그들의 것임이요</strong>"
+                                </div>
+                            </div>
+                            <div class="scholar-quote">
+                                "마태는 갈릴리를 <strong>새 시내산</strong>으로 제시합니다. 산상수훈은 <strong>새 언약 공동체의 헌장</strong>입니다."
+                                <div class="scholar-name">— Darrell Bock</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item slide-in-left">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4 class="gospel-title luke-color">누가복음: 나사렛의 해방 선언</h4>
+                            <div class="verse-box luke">
+                                <div class="verse-reference">누가복음 4:18-19, 21</div>
+                                <div class="verse-text">
+                                    "주의 성령이 내게 임하셨으니 이는 <strong>가난한 자에게 복음을 전하게</strong> 하시려고... <strong>포로 된 자에게 자유를</strong>... 이르시되 <strong>이 글이 오늘 너희 귀에 응하였느니라</strong>"
+                                </div>
+                            </div>
+                            <div class="scholar-quote">
+                                "누가의 갈릴리는 <strong>변방에서 시작하는 보편적 구원</strong>의 공간입니다. '오늘'(σήμερον)이 강조됩니다."
+                                <div class="scholar-name">— Joel Green</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item slide-in-right">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4 class="gospel-title john-color">요한복음: 표적과 영광</h4>
+                            <div class="verse-box john">
+                                <div class="verse-reference">요한복음 2:11</div>
+                                <div class="verse-text">
+                                    "예수께서 이 <strong>첫 표적</strong>을 갈릴리 가나에서 행하여 <strong>그의 영광을 나타내시매</strong> 제자들이 그를 믿으니라"
+                                </div>
+                            </div>
+                            <div class="scholar-quote">
+                                "요한의 갈릴리는 <strong>표적(σημεῖα)을 통해 영광이 드러나는 공간</strong>입니다. 제자들은 보고 믿습니다."
+                                <div class="scholar-name">— Craig Keener</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reflection-box">
+                <div class="reflection-prompt">💭 나의 갈릴리를 찾기</div>
+                <div class="input-group">
+                    <label class="input-label">어떤 복음서의 갈릴리 시작이 나와 가장 공명합니까?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="galilee-gospel" value="mark" onchange="saveUserData('galileeGospel', 'mark')">
+                            <span>마가 — 즉시 행동하라는 긴급한 부름</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="galilee-gospel" value="matthew" onchange="saveUserData('galileeGospel', 'matthew')">
+                            <span>마태 — 산 위에서 듣는 하나님 나라 윤리</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="galilee-gospel" value="luke" onchange="saveUserData('galileeGospel', 'luke')">
+                            <span>누가 — 변방에서 들리는 해방의 선언</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="galilee-gospel" value="john" onchange="saveUserData('galileeGospel', 'john')">
+                            <span>요한 — 표적을 보고 영광을 믿음</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">나는 지금 어디에서 예수님의 부르심을 듣습니까?</label>
+                    <input type="text" class="text-input" id="myGalilee" placeholder="예: 나의 기숙사, 나의 학과, 나의 가족..." onblur="saveUserData('myGalilee', this.value)">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showPhase('intro')">← 도입으로</button>
+                <button class="btn btn-primary" onclick="showPhase('interrogate')">다음: 여정 탐험 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continued in next sections... -->
+    <!-- Note: For file size, I'll create a condensed version -->
+    
+    <!-- INTERROGATE Section (Condensed) -->
+    <section id="interrogate" class="content-section">
+        <div class="container">
+            <h2 class="section-title">PHASE 2: INTERROGATE</h2>
+            <p class="section-intro">
+                4개의 복음서가 같은 여정을 어떻게 다르게 묘사하는가?<br>
+                각 카드를 클릭하면 상세 내용이 펼쳐집니다.
+            </p>
+
+            <div class="comparison-grid" id="comparisonGrid">
+                <!-- This will be populated by JavaScript -->
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showPhase('locate')">← LOCATE로</button>
+                <button class="btn btn-primary" onclick="showPhase('map')">다음: 나의 여정 그리기 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP Section -->
+    <section id="map" class="content-section">
+        <div class="container">
+            <h2 class="section-title">PHASE 3: MAP</h2>
+            <p class="section-intro">
+                이제 당신의 개인적인 Metabus Route를 그려봅시다.
+            </p>
+
+            <div class="journey-planner">
+                <h3 class="planner-title">나의 복음서 여정 계획</h3>
+
+                <div class="journey-step" data-step="1">
+                    <div class="step-title">📍 STEP 1: 나의 갈릴리 (출발점)</div>
+                    <div class="input-group">
+                        <label class="input-label">나는 지금 어디에서 예수님의 부르심을 듣습니까?</label>
+                        <input type="text" class="text-input" id="step1Location" placeholder="예: 나의 기숙사, 학과, 가족..." onblur="saveUserData('step1Location', this.value)">
+                    </div>
+                </div>
+
+                <div class="journey-step" data-step="2">
+                    <div class="step-title">🚶 STEP 2: 나의 여정 (현재 단계)</div>
+                    <div class="input-group">
+                        <label class="input-label">나는 지금 어떤 "사마리아"를 지나고 있습니까?</label>
+                        <input type="text" class="text-input" id="step2Samaria" placeholder="예: 다른 배경의 친구들..." onblur="saveUserData('step2Samaria', this.value)">
+                    </div>
+                </div>
+
+                <div class="journey-step" data-step="3">
+                    <div class="step-title">⛪ STEP 3: 나의 예루살렘 (갈등/결단)</div>
+                    <div class="input-group">
+                        <label class="input-label">내가 두려워하는 "예루살렘"은 무엇입니까?</label>
+                        <textarea class="text-input textarea-input" id="step3Jerusalem" onblur="saveUserData('step3Jerusalem', this.value)"></textarea>
+                    </div>
+                </div>
+
+                <div class="journey-step" data-step="4">
+                    <div class="step-title">🌍 STEP 4: 나의 땅 끝 (사명)</div>
+                    <div class="input-group">
+                        <label class="input-label">나의 "땅 끝"은 어디입니까?</label>
+                        <input type="text" class="text-input" id="step4EndsEarth" placeholder="예: 나의 캠퍼스, 도시..." onblur="saveUserData('step4EndsEarth', this.value)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <h3 style="text-align: center; margin-bottom: 20px;">나의 여정 요약</h3>
+                <div id="journeySummary">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showPhase('interrogate')">← INTERROGATE로</button>
+                <button class="btn btn-primary" onclick="showPhase('form')">다음: 실천 계획 →</button>
+                <button class="btn" onclick="exportJourney()">📄 나의 여정 다운로드</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM Section -->
+    <section id="form" class="content-section">
+        <div class="container">
+            <h2 class="section-title">PHASE 4: FORM</h2>
+            <p class="section-intro">
+                이제 이 여정을 구체적인 실천으로 옮길 시간입니다.<br>
+                High-Touch: <strong>몸으로 살아내는</strong> 3가지 실천을 선택하세요.
+            </p>
+
+            <div class="practice-cards">
+                <div class="practice-card">
+                    <div class="practice-icon">🙏</div>
+                    <div class="practice-title">1. 갈릴리 묵상</div>
+                    <div class="practice-desc">
+                        <strong>시간:</strong> 매일 5분<br>
+                        <strong>방법:</strong> 
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>조용한 곳에 앉습니다</li>
+                            <li>선택한 복음서 제자 부름 구절을 천천히 읽습니다</li>
+                            <li>"예수님, 지금 나에게 '나를 따르라'고 하신다면?"</li>
+                            <li>들은 것을 일기에 적습니다</li>
+                        </ol>
+                    </div>
+                    <label class="practice-checkbox">
+                        <input type="checkbox" onchange="saveUserData('practice1', this.checked)">
+                        <span>이번 주 매일 실천하겠습니다</span>
+                    </label>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-icon">🚶</div>
+                    <div class="practice-title">2. 여정 걷기</div>
+                    <div class="practice-desc">
+                        <strong>시간:</strong> 주 3회, 각 10-15분<br>
+                        <strong>방법:</strong>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>캠퍼스나 집 근처를 걷습니다</li>
+                            <li>걸으면서 누가복음 9:51 암송</li>
+                            <li>나의 "예루살렘"을 위해 기도합니다</li>
+                        </ol>
+                    </div>
+                    <label class="practice-checkbox">
+                        <input type="checkbox" onchange="saveUserData('practice2', this.checked)">
+                        <span>이번 주 3회 실천하겠습니다</span>
+                    </label>
+                </div>
+
+                <div class="practice-card">
+                    <div class="practice-icon">🤝</div>
+                    <div class="practice-title">3. 경계 넘기</div>
+                    <div class="practice-desc">
+                        <strong>시간:</strong> 주 1회, 최소 1시간<br>
+                        <strong>방법:</strong>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li>다른 배경의 친구와 식사</li>
+                            <li>그들의 이야기를 경청합니다</li>
+                            <li>복음서 한 장을 함께 읽습니다</li>
+                        </ol>
+                    </div>
+                    <label class="practice-checkbox">
+                        <input type="checkbox" onchange="saveUserData('practice3', this.checked)">
+                        <span>이번 주 1회 실천하겠습니다</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <h3>🎓 축하합니다!</h3>
+                <p>
+                    당신은 90분 동안 4개의 복음서를 통해<br>
+                    갈릴리에서 땅 끝까지의 여정을 탐험했습니다.<br><br>
+                    
+                    <strong>구원은 '오늘' 일어납니다.</strong><br>
+                    당신이 지금 서 있는 바로 그 장소에서.<br><br>
+                    
+                    일어나 움직이십시오.<br>
+                    예수님과 함께 여정하십시오.<br>
+                    그리고 당신도 증인이 되십시오.
+                </p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showPhase('map')">← MAP으로</button>
+                <button class="btn btn-primary" onclick="exportJourney()">📥 나의 여정 최종 다운로드</button>
+                <button class="btn" onclick="resetJourney()">🔄 처음부터 다시 시작</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Load external JavaScript -->
+    <script src="gospel-journey-script.js"></script>
+</body>
+</html>
